@@ -1,0 +1,33 @@
+@model List<InventoryItem>
+@{
+    ViewData["Title"] = "Executive Request";
+}
+
+<div class="card">
+    <h1>Executive Request</h1>
+    <p>
+        <span class="badge badge-amber">Authorize(Policy = "SeniorStaff")</span>
+        — Requires the <code>SeniorStaff</code> policy: the user's <code>Seniority</code> claim must be <strong>&ge; 5</strong>.
+    </p>
+    <p class="text-muted">
+        <strong>admin@gearvault.com</strong> (Seniority 10) passes. &nbsp;
+        <strong>user@gearvault.com</strong> (Seniority 2) is denied.
+    </p>
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Qty</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td><span class="badge badge-green">@item.Department</span></td>
+                    <td>@item.Quantity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

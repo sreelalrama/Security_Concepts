@@ -1,0 +1,36 @@
+@model List<InventoryItem>
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<div class="card">
+    <h1>Admin Panel — Manage Inventory</h1>
+    <p>
+        <span class="badge badge-red">Authorize(Roles = "Admin")</span>
+        — Only users with the <em>Admin</em> role can access this page.
+    </p>
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Qty</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td><span class="badge badge-green">@item.Department</span></td>
+                    <td>@item.Quantity</td>
+                    <td>
+                        <button class="btn btn-primary" style="padding:.25rem .5rem; font-size:.8rem;" disabled>Edit</button>
+                        <button class="btn btn-danger"  style="padding:.25rem .5rem; font-size:.8rem;" disabled>Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="text-muted" style="margin-top:.75rem;">
+        Edit/Delete buttons are disabled — this demo focuses on authorization gates, not CRUD operations.
+    </p>
+</div>

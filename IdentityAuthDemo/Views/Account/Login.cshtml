@@ -1,0 +1,44 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="card" style="max-width: 440px;">
+    <h1>Sign In</h1>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-controller="Account" asp-action="Login"
+          asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+        @Html.AntiForgeryToken()
+
+        <label asp-for="Email"></label>
+        <input asp-for="Email" placeholder="admin@gearvault.com" />
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" placeholder="Admin@123" />
+
+        <div class="checkbox-row">
+            <input asp-for="RememberMe" />
+            <label asp-for="RememberMe" style="margin:0; font-weight:400;">Remember me</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+    </form>
+</div>
+
+<div class="card" style="max-width: 440px; margin-top: 1rem;">
+    <h3 style="margin-top:0;">Quick Reference</h3>
+    <table class="cred-table">
+        <tr>
+            <td><strong>admin@gearvault.com</strong></td>
+            <td>Admin@123</td>
+            <td><span class="badge badge-red">Admin</span> IT / 10yr</td>
+        </tr>
+        <tr>
+            <td><strong>user@gearvault.com</strong></td>
+            <td>User@123</td>
+            <td><span class="badge badge-sky">User</span> HR / 2yr</td>
+        </tr>
+    </table>
+</div>

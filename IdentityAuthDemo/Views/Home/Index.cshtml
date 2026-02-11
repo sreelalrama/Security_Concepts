@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="card">
+    <h1>GearVault — ASP.NET Core Identity Demo</h1>
+    <p>
+        This application demonstrates <strong>ASP.NET Core Identity</strong> backed by an
+        <strong>EF Core InMemory</strong> database, with multiple authorization strategies.
+    </p>
+    <ul>
+        <li><strong>Role-based</strong> — <code>[Authorize(Roles = "Admin")]</code></li>
+        <li><strong>Policy-based</strong> — <code>"SeniorStaff"</code> requires Seniority &ge; 5</li>
+        <li><strong>Claims-based filtering</strong> — inventory filtered by <code>Department</code> claim</li>
+    </ul>
+    <p class="text-muted">
+        Unlike raw cookie auth, this project uses <code>UserManager</code>, <code>SignInManager</code>,
+        <code>IdentityDbContext</code>, and the full Identity pipeline — so users, roles, and claims
+        are stored in EF Core tables (InMemory provider here).
+    </p>
+</div>
+
+<div class="card">
+    <h2>Seeded Accounts</h2>
+    <table class="cred-table">
+        <thead>
+            <tr><th>Email</th><th>Password</th><th>Role</th><th>Dept</th><th>Seniority</th><th>Access</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>admin@gearvault.com</td>
+                <td>Admin@123</td>
+                <td><span class="badge badge-red">Admin</span></td>
+                <td>IT</td>
+                <td>10 yr</td>
+                <td>Everything</td>
+            </tr>
+            <tr>
+                <td>user@gearvault.com</td>
+                <td>User@123</td>
+                <td><span class="badge badge-sky">User</span></td>
+                <td>HR</td>
+                <td>2 yr</td>
+                <td>Browse, HR Dept Gear</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Authorization Matrix</h2>
+    <table>
+        <thead>
+            <tr><th>Page</th><th>Gate</th><th>admin@@</th><th>user@@</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>/</td>
+                <td>Anonymous</td>
+                <td>&#10003;</td>
+                <td>&#10003;</td>
+            </tr>
+            <tr>
+                <td>/Inventory</td>
+                <td><code>Roles = "User,Admin"</code></td>
+                <td>&#10003;</td>
+                <td>&#10003;</td>
+            </tr>
+            <tr>
+                <td>/Inventory/Admin</td>
+                <td><code>Roles = "Admin"</code></td>
+                <td>&#10003;</td>
+                <td>&#10007; Denied</td>
+            </tr>
+            <tr>
+                <td>/Inventory/Executive</td>
+                <td><code>Policy "SeniorStaff"</code></td>
+                <td>&#10003; (10yr)</td>
+                <td>&#10007; (2yr)</td>
+            </tr>
+            <tr>
+                <td>/Inventory/Department</td>
+                <td>Claims filter</td>
+                <td>IT items</td>
+                <td>HR items</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+@if (!User.Identity?.IsAuthenticated ?? true)
+{
+    <p><a class="btn btn-primary" asp-controller="Account" asp-action="Login">Login to get started</a></p>
+}
