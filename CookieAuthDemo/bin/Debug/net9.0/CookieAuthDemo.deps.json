@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "CookieAuthDemo/1.0.0": {
+        "runtime": {
+          "CookieAuthDemo.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CookieAuthDemo/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

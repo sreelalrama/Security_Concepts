@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="card">
+    <h1>ASP.NET Core 9 — Cookie Authentication &amp; Authorization Demo</h1>
+    <p>
+        This application demonstrates <strong>Cookie Authentication</strong> (without ASP.NET Identity)
+        combined with several <strong>Authorization</strong> strategies:
+    </p>
+    <ul>
+        <li><strong>Role-based</strong> — <code>[Authorize(Roles = "User,Admin")]</code> and <code>[Authorize(Roles = "Admin")]</code></li>
+        <li><strong>Policy-based</strong> — <code>"SeniorStaff"</code> policy requires <em>Seniority &gt; 4 years</em></li>
+        <li><strong>Claims-based filtering</strong> — inventory filtered by the user's <em>Department</em> claim</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Mock Users</h2>
+    <p>All passwords are <code>pass123</code>.</p>
+    <table class="cred-table">
+        <thead>
+            <tr><th>Username</th><th>Role</th><th>Department</th><th>Seniority</th><th>Access</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>alice</td>
+                <td><span class="badge badge-blue">User</span></td>
+                <td>IT</td>
+                <td>1 yr</td>
+                <td>Browse Inventory, IT Dept Gear</td>
+            </tr>
+            <tr>
+                <td>bob</td>
+                <td><span class="badge badge-green">Admin</span></td>
+                <td>HR</td>
+                <td>5 yr</td>
+                <td>Browse, Manage (Admin), Executive, HR Dept Gear</td>
+            </tr>
+            <tr>
+                <td>charlie</td>
+                <td><span class="badge badge-blue">User</span></td>
+                <td>HR</td>
+                <td>10 yr</td>
+                <td>Browse Inventory, Executive, HR Dept Gear</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+@if (!User.Identity?.IsAuthenticated ?? true)
+{
+    <p><a class="btn btn-primary" asp-controller="Account" asp-action="Login">Login to get started</a></p>
+}

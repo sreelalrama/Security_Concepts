@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="card">
+    <h1 style="color:#dc2626;">Access Denied</h1>
+    <p>You do not have permission to view this page.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p style="font-size:.9rem; color:#64748b;">
+            Signed in as <strong>@User.Identity.Name</strong>
+            — Role: <span class="badge badge-blue">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+            — Dept: <span class="badge badge-green">@User.FindFirst("Department")?.Value</span>
+            — Seniority: <span class="badge badge-amber">@(User.FindFirst("Seniority")?.Value) yr</span>
+        </p>
+    }
+
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cookie Auth Demo</title>
+    <style>
+        /* ---- Minimal inline styles so the demo is readable without a CSS framework ---- */
+        *, *::before, *::after { box-sizing: border-box; }
+        body  { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #1e293b; }
+        nav   { background: #1e293b; padding: .75rem 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        nav a { color: #94a3b8; text-decoration: none; font-size: .9rem; }
+        nav a:hover { color: #fff; }
+        nav .brand  { color: #fff; font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+        nav .user-info { color: #cbd5e1; font-size: .85rem; margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+        .container { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { font-size: 1.6rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid #e2e8f0; }
+        th { background: #e2e8f0; }
+        .card { background: #fff; border-radius: .5rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-bottom: 1.5rem; }
+        .badge { display: inline-block; padding: .2rem .55rem; border-radius: .25rem; font-size: .75rem; font-weight: 600; }
+        .badge-blue   { background: #dbeafe; color: #1d4ed8; }
+        .badge-green  { background: #dcfce7; color: #15803d; }
+        .badge-amber  { background: #fef3c7; color: #b45309; }
+        .badge-red    { background: #fee2e2; color: #b91c1c; }
+        input[type=text], input[type=password] { width: 100%; padding: .5rem; border: 1px solid #cbd5e1; border-radius: .25rem; margin-bottom: .75rem; }
+        label { display: block; font-weight: 600; margin-bottom: .25rem; font-size: .9rem; }
+        button, .btn { padding: .5rem 1rem; border: none; border-radius: .25rem; cursor: pointer; font-size: .9rem; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-primary:hover { background: #1d4ed8; }
+        .btn-danger  { background: #dc2626; color: #fff; }
+        .btn-danger:hover  { background: #b91c1c; }
+        .text-danger { color: #dc2626; font-size: .85rem; }
+        .cred-table td { padding: .35rem .6rem; font-family: monospace; font-size: .85rem; }
+        .alert { padding: 1rem; border-radius: .375rem; margin-bottom: 1rem; }
+        .alert-warning { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="brand" asp-controller="Home" asp-action="Index">Cookie Auth Demo</a>
+
+    <a asp-controller="Inventory" asp-action="Index">Browse Inventory</a>
+    <a asp-controller="Inventory" asp-action="Admin">Manage (Admin)</a>
+    <a asp-controller="Inventory" asp-action="Executive">Executive</a>
+    <a asp-controller="Inventory" asp-action="Department">My Dept Gear</a>
+
+    <span class="user-info">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <span>
+                Signed in as <strong>@User.Identity.Name</strong>
+                <span class="badge badge-blue">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                <span class="badge badge-green">@User.FindFirst("Department")?.Value</span>
+                <span class="badge badge-amber">@(User.FindFirst("Seniority")?.Value)yr</span>
+            </span>
+            <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger" style="padding:.3rem .6rem; font-size:.8rem;">Logout</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" style="color:#60a5fa;">Login</a>
+        }
+    </span>
+</nav>
+
+<div class="container">
+    @RenderBody()
+</div>
+
+</body>
+</html>
